@@ -2,3 +2,6 @@
 __pycache__/
 *.py[cod]
 db.sqlite3
+cookies*.txt
+login*.html
+*.postman_environment.json
