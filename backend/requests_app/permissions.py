@@ -2,12 +2,12 @@ from rest_framework.permissions import BasePermission
 
 
 class IsRequestOwnerOrStaff(BasePermission):
-    message = "Only the request owner or staff may access this request."
+    message = "You do not have access to this service request."
 
     def has_object_permission(self, request, view, obj):
         if request.user.is_staff:
             return True
-        return getattr(obj, "requester_id", None) == request.user.id
+        return obj.requester_id == request.user.id
 
 
 class IsStaffUser(BasePermission):
