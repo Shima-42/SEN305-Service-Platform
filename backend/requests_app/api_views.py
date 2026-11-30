@@ -7,7 +7,7 @@ from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 from .models import Category, ServiceRequest
-from .permissions import IsRequestOwnerOrStaff
+from .permissions import IsRequestOwnerOrStaff, IsStaffUser
 from .selectors import service_request_filter, service_request_summary
 from .serializers import (
     AssignmentSerializer,
@@ -197,3 +197,10 @@ class ServiceRequestViewSet(viewsets.ModelViewSet):
         )
         output = CommentSerializer(comment, context={"request": request})
         return Response(output.data, status=status.HTTP_201_CREATED)
+
+    def get_permissions(self):
+        if self.action == "assign":
+            permission_classes = [IsAuthenticated, IsStaffUser]
+        else:
+            permission_classes = [IsAuthenticated, IsRequestOwnerOrStaff]
+        return [permission() for permission in permission_classes]

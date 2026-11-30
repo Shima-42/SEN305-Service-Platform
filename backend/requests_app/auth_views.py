@@ -7,10 +7,12 @@ from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework_simplejwt.views import TokenObtainPairView
 
 from .auth_serializers import CurrentUserSerializer, ServiceDeskTokenObtainPairSerializer
+from .throttles import LoginRateThrottle
 
 
 class ServiceDeskTokenObtainPairView(TokenObtainPairView):
     serializer_class = ServiceDeskTokenObtainPairSerializer
+    throttle_classes = [LoginRateThrottle]
 
 
 class CurrentUserView(APIView):
